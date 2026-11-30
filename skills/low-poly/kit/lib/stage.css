@@ -1,0 +1,171 @@
+/* Page chrome for a piece: a white page, soft ink, pale gray controls, and one
+   accent kept for the active state. The canvas fills the window and the HUD
+   floats over it. */
+:root {
+  --page: #fff;
+  --ink: #3a3a3c;
+  --muted: #6b6b70;
+  --fill: #e5e5e7;
+  --fill-strong: #dcdcdf;
+  --accent-tint: #dcefff;
+  --accent-ink: #0a6cbf;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0;
+}
+
+.kicker,
+.hint,
+.meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* A low-resolution render, scaled up in hard pixels. */
+.stage {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  cursor: grab;
+  touch-action: none;
+}
+
+.hud {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px;
+  pointer-events: none;
+}
+
+.hud-top {
+  top: 0;
+  align-items: flex-start;
+  padding-top: max(22px, env(safe-area-inset-top));
+}
+
+.hud-bottom {
+  bottom: 0;
+  align-items: flex-end;
+  padding-bottom: max(22px, env(safe-area-inset-bottom));
+}
+
+.hud button {
+  pointer-events: auto;
+}
+
+.kicker {
+  margin-bottom: 4px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.toggle {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--fill);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.toggle:hover {
+  background: var(--fill-strong);
+}
+
+.toggle[aria-pressed="true"] {
+  background: var(--accent-tint);
+  color: var(--accent-ink);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+.fallback {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  color: var(--muted);
+}
+
+@media (pointer: coarse) {
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle {
+    transition: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .hud {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .hud-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}

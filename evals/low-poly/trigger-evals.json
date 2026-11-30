@@ -1,0 +1,20 @@
+[
+  {"query": "make a low poly vada pav, ps1 style, should look like the real thing from a mumbai stall", "should_trigger": true},
+  {"query": "can you build a little retro 3D model of a Maggi packet like old playstation graphics, turning slowly on white", "should_trigger": true},
+  {"query": "next piece in my low-poly series: a kulhad chai with a rusk on a steel plate", "should_trigger": true},
+  {"query": "make a coke bottle in that crunchy dithered 90s game look, turning slowly on white", "should_trigger": true},
+  {"query": "the samosa piece I made looks too smooth and blurry, I want it crisp and pixelated like PS1, fix it", "should_trigger": true},
+  {"query": "make a 3d still life of diwali sweets and diyas, low res and dithered, tap a diya to light it", "should_trigger": true},
+  {"query": "add a low poly jalebi plate to my PS1 food set, tap it to drizzle syrup", "should_trigger": true},
+  {"query": "model my sneakers in three.js in a ps1 aesthetic from these photos in ~/Downloads/shoes", "should_trigger": true},
+  {"query": "N64 style chunky 3D of a burger from my favourite place, for an instagram post", "should_trigger": true},
+  {"query": "make a flat shaded geometric low poly mountain landscape background for my hero section", "should_trigger": false},
+  {"query": "build a voxel tiny planet with houses and trees in three.js", "should_trigger": false},
+  {"query": "make an isometric line drawing of a coffee machine for our docs empty state", "should_trigger": false},
+  {"query": "my three.js scene has z-fighting on the floor, how do I fix it", "should_trigger": false},
+  {"query": "write a GLSL shader that pixelates and dithers a webcam feed", "should_trigger": false},
+  {"query": "decimate this 2M triangle glb to under 50k for the web", "should_trigger": false},
+  {"query": "draw pixel art sprites of food items for my 2D game, 32x32 each", "should_trigger": false},
+  {"query": "make a photoreal product render of this perfume bottle in blender with studio lighting", "should_trigger": false},
+  {"query": "convert this mp4 to a gif and loop it", "should_trigger": false}
+]

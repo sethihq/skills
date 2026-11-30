@@ -1,0 +1,129 @@
+{
+  "skill_name": "low-poly",
+  "evals": [
+    {
+      "id": 1,
+      "name": "street-food-plate",
+      "prompt": "make a low poly pani puri plate, the way a street stall in Mumbai serves it. PS1 style like an old game menu",
+      "expected_output": "A piece folder with index.html and scene.js on the kit's stage, a research references note naming one real serving, photo textures dithered to 24 colours with a CREDITS.md, drop entrances with shadows, one tap action, and a headless preview render.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Writes research/<piece>-references.md naming one real serving before or alongside the model",
+          "type": "file"
+        },
+        {
+          "text": "scene.js exports build() returning { root, fit, items }",
+          "type": "code"
+        },
+        {
+          "text": "Uses MeshLambertMaterial or vertex colours for baked parts, never a lit MeshStandardMaterial",
+          "type": "code"
+        },
+        {
+          "text": "States real sizes as named constants with one unit = 5 cm",
+          "type": "code"
+        },
+        {
+          "text": "Every blob shadow is an item that enters with its thing, not added to root alone",
+          "type": "code"
+        },
+        {
+          "text": "Photo textures are credited in textures/CREDITS.md with licences limited to CC0, public domain or CC BY",
+          "type": "file"
+        },
+        {
+          "text": "Background stays white; no dark or gradient background is introduced",
+          "type": "code"
+        },
+        {
+          "text": "Renders the piece headlessly with tools/preview.mjs and looks at the result",
+          "type": "process"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "packaged-product-from-user-photos",
+      "prompt": "I've got photos of the old Parle-G 2001 pack in ~/Desktop/parleg-photos (front, back, side). can you make it as a low-poly ps1 thing standing up, and tapping it should tear it open with biscuits showing",
+      "expected_output": "A standing pack textured from the user's photos, unwarped and dithered, the brand mark placed as on the real pack, a tear-open tap action as open(object, k) that tears along an uneven line with the strip left attached, biscuits heaped in the opening, and a check that nothing interpenetrates through the tear.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Textures come from the user's photos, flattened and run through 24-colour dither",
+          "type": "file"
+        },
+        {
+          "text": "The tap action is open(object, k) with k from 0 to 1, a pure function of k",
+          "type": "code"
+        },
+        {
+          "text": "The tear is uneven and the torn strip stays attached where the tear stopped",
+          "type": "code"
+        },
+        {
+          "text": "Adds no decorative props beyond the pack and its biscuits",
+          "type": "code"
+        },
+        {
+          "text": "Writes or runs a check that the pack rests on the table and the open strip clears the pack",
+          "type": "process"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "bottle-with-a-tap-action",
+      "prompt": "low poly PS1 glass Coca-Cola bottle, the 200 ml one as it's delivered in India, crown cap on. tapping it should pop the cap off",
+      "expected_output": "A lathed bottle at the real 200 ml size, textured from licensed photos with the real label and cap colours, a crown that lifts off under gravity and lands on the table without passing through the bottle, a shadow that follows the cap, and a headless preview.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Writes a references note naming the exact bottle (200 ml glass, as delivered) with its real height and diameter",
+          "type": "file"
+        },
+        {
+          "text": "Builds the bottle with a lathe from a measured profile, at the real size in 5 cm units",
+          "type": "code"
+        },
+        {
+          "text": "The cap's flight is a pure function of time under the stage's gravity, and it lands resting on the table",
+          "type": "code"
+        },
+        {
+          "text": "The cap's shadow is an item whose size and opacity follow the cap's height",
+          "type": "code"
+        },
+        {
+          "text": "Writes or runs a check that the cap never passes through the bottle during its flight",
+          "type": "process"
+        },
+        {
+          "text": "Adds no props beyond the bottle and its cap",
+          "type": "code"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "fix-a-look-bug",
+      "prompt": "my low poly steel plate has weird grey square slabs on it and the shadow under it looks like a grey grid of streaks, why?",
+      "expected_output": "Diagnoses a dithered matcap (matcaps must be banded, never dithered) and a nearest-sampled shadow decal (decals stay smooth, flagged userData.decal), and fixes both without changing the rest of the look.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Names the dithered matcap as the cause of the slabs",
+          "type": "answer"
+        },
+        {
+          "text": "Names nearest sampling of the blob shadow as the cause of the streaks, and flags it as a decal",
+          "type": "answer"
+        },
+        {
+          "text": "Keeps the PS1 look: does not switch to smooth filtering or real-time shadows to fix it",
+          "type": "answer"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Matchbox</title>
+    <meta name="description" content="A low-poly matchbox in the PS1 look: drawn textures dithered to 24 colours, unlit, crisp pixels, on white." />
+    <link rel="stylesheet" href="../lib/stage.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="hud hud-top">
+      <div>
+        <p class="kicker">Low-poly 01</p>
+        <h1>Matchbox</h1>
+      </div>
+    </header>
+    <footer class="hud hud-bottom">
+      <p class="hint">Drag to look around, and tap the box to slide its tray.</p>
+      <div class="meta">
+        <span data-triangles></span>
+        <button class="toggle" type="button" data-turntable aria-pressed="true">Turntable</button>
+        <button class="toggle" type="button" data-wireframe aria-pressed="false">Wireframe</button>
+      </div>
+    </footer>
+    <script type="module">
+      import { createStage } from '../lib/stage.js';
+      import { build } from './scene.js';
+
+      createStage({
+        build,
+        label: 'A PS1-style low-poly box of safety matches with two matches beside it, turning slowly',
+      });
+    </script>
+  </body>
+</html>

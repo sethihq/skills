@@ -1,0 +1,11 @@
+{
+  "name": "low-poly",
+  "description": "A skill for PS1-style low-poly 3D pieces of real things.",
+  "plugins": [
+    {
+      "name": "low-poly",
+      "source": "./",
+      "description": "Build PS1-style low-poly 3D pieces of real food, snacks and products in three.js, from real photos at real sizes."
+    }
+  ]
+}
