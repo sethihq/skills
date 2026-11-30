@@ -1,11 +1,15 @@
 {
-  "name": "low-poly",
-  "description": "A skill for PS1-style low-poly 3D pieces of real things.",
+  "name": "sethihq",
+  "description": "Skills for building things with AI agents.",
+  "owner": {
+    "name": "sethihq",
+    "url": "https://github.com/sethihq"
+  },
   "plugins": [
     {
-      "name": "low-poly",
+      "name": "sethihq",
       "source": "./",
-      "description": "Build PS1-style low-poly 3D pieces of real food, snacks and products in three.js, from real photos at real sizes."
+      "description": "Skills for building things with AI agents, starting with PS1-style low-poly 3D pieces of real things in three.js."
     }
   ]
 }
