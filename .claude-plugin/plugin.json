@@ -2,5 +2,12 @@
   "name": "sethihq",
   "description": "Skills for building things with AI agents, starting with PS1-style low-poly 3D pieces of real things in three.js.",
   "repository": "https://github.com/sethihq/skills",
-  "keywords": ["skills", "low-poly", "ps1", "three.js", "3d"]
+  "keywords": [
+    "skills",
+    "low-poly",
+    "ps1",
+    "three.js",
+    "3d"
+  ],
+  "license": "MIT"
 }

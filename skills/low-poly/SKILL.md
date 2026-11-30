@@ -64,7 +64,7 @@ Preview it headlessly at rest, open and from three sides. Run the rests and clea
 
 ## The kit
 
-`kit/` is a working starter with nothing to install. It is plain ES modules, loads three.js 0.186.1 from a CDN through an import map, and comes with a local server that turns caching off.
+`kit/` is a working starter. Its pages need nothing installed: they are plain ES modules that load three.js 0.186.1 from a CDN through an import map, served by a local server that turns caching off. Only the headless preview needs setup, `npm i -D three@0.186.1` and ImageMagick (see [CHECKS.md](CHECKS.md)).
 
 | File | What it does |
 | --- | --- |

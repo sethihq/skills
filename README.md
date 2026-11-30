@@ -74,3 +74,7 @@ Each new skill gets its own folder under `skills/` and its own evals under `eval
 Each skill's `evals.json` holds realistic requests, each with the checks a good result should pass. Run each request once with the skill and once without it, grade both results against the checks, and compare them.
 
 `trigger-evals.json` checks that the skill loads for the requests it is meant for and stays out of near misses.
+
+## License
+
+[MIT](LICENSE). Use, change and share these skills freely.
